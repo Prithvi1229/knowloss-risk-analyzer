@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reports | Knowledge Loss Risk Analyzer</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+        background: linear-gradient(to right, #0f4c81, #1e73be);
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .nav a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+        padding: 30px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+        margin-top: 0;
+        color: #0f4c81;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .risk-score {
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .badge {
+        background: red;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 14px;
+        margin-left: 10px;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+
+    ul {
+        padding-left: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <h1>Knowledge Loss Risk Analyzer</h1>
+    <div class="nav">
+        <a href="index.php">Home</a>
+        <a href="reports.php">Reports</a>
+        <a href="about.php">About</a>
+    </div>
+</div>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+
+    <!-- Risk Summary -->
+    <div class="card">
+        <h2>Risk Summary</h2>
+        <p>
+            <span class="risk-score">78</span>
+            <span class="badge">HIGH</span>
+        </p>
+        <p>
+            This report analyzes potential knowledge loss if a key employee exits the organization.
+        </p>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid">
+
+        <!-- Pie Chart -->
+        <div class="card">
+            <h2>Knowledge Distribution</h2>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="card">
+            <h2>Risk Score Distribution</h2>
+            <canvas id="barChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card">
+        <h2>Recommendations</h2>
+        <ul>
+            <li>Increase documentation of critical processes</li>
+            <li>Conduct regular knowledge transfer sessions</li>
+            <li>Identify backups for critical roles</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+        labels: ['Documented', 'Undocumented', 'Shared'],
+        datasets: [{
+            data: [35, 45, 20],
+            backgroundColor: ['#1e73be', '#f39c12', '#27ae60']
+        }]
+    }
+});
+
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: ['0-20','20-40','40-60','60-80','80-100'],
+        datasets: [{
+            label: 'Employees',
+            data: [5, 15, 30, 25, 10],
+            backgroundColor: '#1e73be'
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
